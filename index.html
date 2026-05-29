@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>omarchy — ThinkPad Yoga 370</title>
+<meta name="description" content="A living spec sheet for omarchy, a Lenovo ThinkPad Yoga 370 running Arch Linux.">
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#121821; --line:#1e2733;
+    --text:#e6edf3; --muted:#7d8896; --accent:#1793d1; --accent2:#58c4ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 15% 10%,rgba(23,147,209,.18),transparent 60%),
+      radial-gradient(700px 500px at 85% 90%,rgba(88,196,255,.12),transparent 60%);
+  }
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 24px}
+  header{text-align:center;padding:96px 0 56px}
+  .tag{
+    display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 16px;margin-bottom:28px;background:var(--panel);
+  }
+  h1{
+    font-size:clamp(40px,9vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;
+    background:linear-gradient(135deg,#fff 0%,var(--accent2) 60%,var(--accent) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin-top:18px;color:var(--muted);font-size:clamp(15px,2.4vw,19px)}
+  .pulse{
+    display:inline-block;width:9px;height:9px;border-radius:50%;background:#3fb950;
+    margin-right:8px;box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:p 2s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(63,185,80,.6)}70%{box-shadow:0 0 0 10px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:8px 0 24px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 30px -12px rgba(23,147,209,.4)}
+  .card .ico{font-size:22px;margin-bottom:10px}
+  .card .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .card .val{font-size:20px;font-weight:700;margin-top:4px}
+  .card .meta{font-size:13px;color:var(--muted);margin-top:6px}
+
+  section{padding:40px 0}
+  h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px}
+  .specs{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{color:var(--muted)}
+  .row .v{text-align:right;font-weight:600}
+
+  .bars{display:grid;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .bar .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+  .track{height:10px;background:#0a0e14;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:48px 0 64px;border-top:1px solid var(--line);margin-top:40px}
+  footer a{color:var(--accent2);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+
+  <header>
+    <span class="tag">Personal Homelab Node</span>
+    <h1>omarchy</h1>
+    <p class="sub"><span class="pulse"></span>Lenovo ThinkPad Yoga 370 · convertible · powered by Arch Linux</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ico">⚙️</div>
+      <div class="lbl">Processor</div>
+      <div class="val">Core i5-7300U</div>
+      <div class="meta">2 cores · 4 threads · up to 3.5 GHz</div>
+    </div>
+    <div class="card">
+      <div class="ico">🧠</div>
+      <div class="lbl">Memory</div>
+      <div class="val">7.5 GiB RAM</div>
+      <div class="meta">+ 11 GiB swap · zram enabled</div>
+    </div>
+    <div class="card">
+      <div class="ico">💾</div>
+      <div class="lbl">Storage</div>
+      <div class="val">256 GB NVMe</div>
+      <div class="meta">Samsung MZVLW256HEHP</div>
+    </div>
+    <div class="card">
+      <div class="ico">🎨</div>
+      <div class="lbl">Graphics</div>
+      <div class="val">Intel HD 620</div>
+      <div class="meta">Kaby Lake-U GT2</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>System</h2>
+    <div class="specs">
+      <div class="row"><span class="k">Hostname</span><span class="v">omarchy</span></div>
+      <div class="row"><span class="k">Operating System</span><span class="v">Arch Linux (rolling)</span></div>
+      <div class="row"><span class="k">Kernel</span><span class="v">Linux 7.0.3-arch1-2</span></div>
+      <div class="row"><span class="k">Architecture</span><span class="v">x86-64</span></div>
+      <div class="row"><span class="k">Chassis</span><span class="v">Convertible laptop</span></div>
+      <div class="row"><span class="k">Vendor</span><span class="v">Lenovo</span></div>
+      <div class="row"><span class="k">Model</span><span class="v">ThinkPad Yoga 370 (20JJ)</span></div>
+      <div class="row"><span class="k">Firmware</span><span class="v">R0HET52W (1.32) · 2018</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Resources at a glance</h2>
+    <div class="bars">
+      <div class="bar">
+        <div class="top"><span>CPU threads</span><span>4 logical</span></div>
+        <div class="track"><div class="fill" data-w="40%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>Memory</span><span>7.5 GiB</span></div>
+        <div class="track"><div class="fill" data-w="47%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>Storage</span><span>238.5 GB</span></div>
+        <div class="track"><div class="fill" data-w="93%"></div></div>
+      </div>
+      <div class="bar">
+        <div class="top"><span>Clock ceiling</span><span>3.5 GHz</span></div>
+        <div class="track"><div class="fill" data-w="100%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Hand-built spec sheet · served from a Lenovo ThinkPad Yoga 370 ·
+    <a href="https://archlinux.org">Arch Linux</a>
+  </footer>
+
+</div>
+<script>
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('.fill').forEach(f=>{
+      setTimeout(()=>f.style.width=f.dataset.w,200);
+    });
+  });
+</script>
+</body>
+</html>
